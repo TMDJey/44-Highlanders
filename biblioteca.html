@@ -4,8 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BIBLIOTECA DIGITAL - 44 Highlanders</title>
-    <!-- Usamos el archivo de estilos unificado -->
-    <link rel="stylesheet" href="css/estilos.css" />
+
+    <!-- Carga de estilos con versión automática para evitar problemas de caché en móviles -->
+    <script>
+      document.write('<link rel="stylesheet" href="css/estilos.css?v=' + Date.now() + '">');
+    </script>
+    <noscript>
+      <link rel="stylesheet" href="css/estilos.css" />
+    </noscript>
   </head>
   <body>
     <!-- MENÚ DE NAVEGACIÓN -->
@@ -14,8 +20,8 @@
         <li><a href="index.html">INICIO</a></li>
         <li><a href="conocenos.html">CONÓCENOS</a></li>
         <li><a href="actividades.html">ACTIVIDADES Y CALENDARIO</a></li>
-        <li><a href="biblioteca.html">BIBLIOTECA</a></li>
-        <li><a href="unete.html">SE PARTE DE NOSOTROS</a></li>
+        <li><a href="biblioteca.html" class="activo">BIBLIOTECA</a></li>
+        <li><a href="unete.html">SÉ PARTE DE NOSOTROS</a></li>
       </ul>
     </nav>
 
@@ -36,22 +42,33 @@
       <section class="tarjeta" id="contenido">
         <h2>Contenido</h2>
 
-        <!-- Buscador -->
+        <!-- Buscador funcional -->
         <div class="buscador-contenedor">
           <input
             type="text"
+            id="buscadorBiblioteca"
             class="buscador-input"
             placeholder="🔍 Buscar documentos, manuales, guías..."
+            aria-label="Buscar en la biblioteca"
           />
         </div>
 
+        <!-- Categorías (haz clic para filtrar o escribe en el buscador) -->
         <ul class="lista-biblioteca">
-          <li>📖 Libros Scouts</li>
-          <li>📘 Manuales</li>
-          <li>📈 Plan de adelanto</li>
-          <li>📄 Documentos de apoyo</li>
-          <li>🏕️ Material para las diferentes secciones</li>
+          <li data-categoria="todos" class="activo">📚 Todos los documentos</li>
+          <li data-categoria="libros">📖 Libros Scouts</li>
+          <li data-categoria="manuales">📘 Manuales</li>
+          <li data-categoria="adelanto">📈 Plan de adelanto</li>
+          <li data-categoria="apoyo">📄 Documentos de apoyo</li>
+          <li data-categoria="secciones">🏕️ Material para las diferentes secciones</li>
         </ul>
+
+        <!-- Documentos PDF disponibles -->
+        <h3 style="margin-top: 25px;">Documentos PDF</h3>
+        <div class="lista-pdfs" id="listaPdfs"></div>
+        <p id="sinResultados" style="display: none; margin-top: 15px; opacity: 0.8;">
+          No se encontraron documentos con ese filtro.
+        </p>
       </section>
 
       <!-- Lema -->
@@ -65,7 +82,10 @@
       <div class="contenedor-footer">
         <div class="columna-footer">
           <h3>Grupo Scout 44 Highlanders</h3>
-          <p>Formando niñas, niños y jóvenes con valores, liderazgo y compromiso con la comunidad mediante el escultismo.</p>
+          <p>
+            Formando niñas, niños y jóvenes con valores, liderazgo y compromiso con la comunidad
+            mediante el escultismo.
+          </p>
           <p class="lema-footer">"Lealtad, Honor y Gloria"</p>
         </div>
         <div class="columna-footer">
@@ -74,7 +94,15 @@
             <li>💬 <strong>WhatsApp:</strong> +52 56 1066 0711</li>
             <li>✉️ <strong>Correo:</strong> scout.grupo44@gmail.com</li>
             <li>🕒 <strong>Reuniones:</strong> Sábados 15:00 a 17:00 hrs</li>
-            <li>📍 <strong>Lugar:</strong> <a href="https://maps.app.goo.gl/BZLo9d7Gv4baMg7Q8?g_st=ic">Parque Tezozomoc, Puerta 5</a> </li>
+            <li>
+              📍 <strong>Lugar:</strong>
+              <a
+                href="https://maps.app.goo.gl/BZLo9d7Gv4baMg7Q8?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Parque Tezozómoc, Puerta 5</a
+              >
+            </li>
           </ul>
         </div>
         <div class="columna-footer">
@@ -87,7 +115,7 @@
         </div>
         <div class="columna-footer">
           <h4>Asociaciones</h4>
-          <p class="subtitulo-asociaciones">Con quien estamos asociados:</p>
+          <p class="subtitulo-asociaciones">Con quién estamos asociados:</p>
           <div class="asociaciones-logos">
             <img src="img/ansi.png" alt="ANSI" title="Asociación Nacional Scout Independientes" />
             <div class="redes-sociales">
@@ -95,7 +123,8 @@
                 href="https://www.facebook.com/Ansi.Scouts.Mexico"
                 target="_blank"
                 rel="noopener noreferrer"
-                >ANSI Facebook</a>
+                >ANSI Facebook</a
+              >
             </div>
           </div>
         </div>
@@ -104,5 +133,10 @@
         <p>&copy; 2026 Grupo Scout 44 Highlanders. Todos los derechos reservados.</p>
       </div>
     </footer>
+
+    <!-- Script externo con versión automática para evitar caché en móviles -->
+    <script>
+      document.write('<script src="js/biblioteca.js?v=' + Date.now() + '"><\/script>');
+    </script>
   </body>
 </html>

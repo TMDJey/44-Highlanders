@@ -734,3 +734,53 @@ nav a:hover {
     gap: 24px;
   }
 }
+
+.lista-pdfs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.pdf-item {
+  background-color: #262626;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pdf-item h4 {
+  margin: 0 0 8px 0;
+}
+
+.pdf-item p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.pdf-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-ver,
+.btn-descargar {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.btn-ver {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.btn-descargar {
+  background-color: #444444;
+  color: #ffffff;
+}
