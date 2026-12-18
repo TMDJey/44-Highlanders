@@ -4,31 +4,31 @@ const DOCUMENTOS_PDF = [
     titulo: "Archivo 1",
     descripcion: "Prueba de PDF",
     categoria: "libros",
-    archivo: "pdf/escultismo-para-muchachos.pdf",
+    archivo: "null",
   },
   {
     titulo: "Archivo 2",
     descripcion: "Prueba de PDF",
     categoria: "manuales",
-    archivo: "pdf/manual-nudos.pdf",
+    archivo: "null",
   },
   {
     titulo: "Archivo 3",
     descripcion: "Prueba de PDF",
     categoria: "adelanto",
-    archivo: "pdf/plan-de-adelanto.pdf",
+    archivo: "null",
   },
   {
     titulo: "Archivo 4",
     descripcion: "Prueba de PDF",
     categoria: "apoyo",
-    archivo: "pdf/autorizacion-padres.pdf",
+    archivo: "null",
   },
   {
     titulo: "Archivo 5",
     descripcion: "Prueba de PDF",
     categoria: "secciones",
-    archivo: "pdf/cancionero-secciones.pdf",
+    archivo: "null",
   },
 ];
 
